@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultivio Resources - Educational Books & Video Tutorials</title>
+    <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+    <script>
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA6Szch7lVEcfwHDU5e1Hi36MaRxN_-5vY",
+            authDomain: "cultivio-e9741.firebaseapp.com",
+            projectId: "cultivio-e9741",
+            storageBucket: "cultivio-e9741.appspot.com",
+            messagingSenderId: "885328104567",
+            appId: "1:885328104567:web:0ce74325dbf11e8a4c8a72",
+            measurementId: "G-XPCBK8L7QD"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = "/login";
+            }
+        });
+  </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a2332;
+            --secondary-dark: #2d3748;
+            --accent-green: #48bb78;
+            --accent-brown: #8b6914;
+            --text-light: #e2e8f0;
+            --text-muted: #a0aec0;
+            --border-color: #4a5568;
+            --hover-bg: #3a4553;
+            --success-green: #38a169;
+            --warning-yellow: #f6e05e;
+            --danger-red: #fc8181;
+            --info-blue: #63b3ed;
+            --accent-red: #e53e3e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(26, 35, 50, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--accent-green);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent-green);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--accent-green), var(--accent-brown));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background: var(--hover-bg);
+            color: var(--accent-green);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><pattern id="grain" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="%23ffffff" opacity="0.02"/></pattern></defs><rect width="100" height="20" fill="url(%23grain)"/></svg>');
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--text-light), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 4rem;
+        }
+
+        .search-section {
+            background: var(--secondary-dark);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-input {
+            flex: 1;
+            background: var(--primary-dark);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem; /* UPDATED: Removed extra left padding */
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            position: relative;
+            text-align: left; 
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        /* REMOVED .search-icon as it's no longer used */
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--accent-green), #38a169);
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(72, 187, 120, 0.3);
+        }
+
+        .search-btn:disabled {
+            background: var(--border-color);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .content-sections {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .section-title i {
+            font-size: 2.5rem;
+        }
+
+        /* Note for Book Section */
+        .info-note {
+            text-align: center;
+            color: var(--text-muted);
+            background-color: rgba(0,0,0,0.2);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin: -1rem auto 1.5rem auto;
+            max-width: 80%;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+        .info-note i {
+            color: var(--info-blue);
+            margin-right: 0.5rem;
+        }
+
+        /* Books Styles */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .book-card {
+            background: var(--secondary-dark);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Common Book Cover Styles */
+        .common-book-cover {
+            height: 200px;
+            background: linear-gradient(45deg, #5d4037, #4e342e); 
+            border-radius: 4px 8px 8px 4px; 
+            position: relative;
+            font-family: 'Times New Roman', serif; 
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 5px 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #f5e8d7; 
+            text-align: center;
+            padding: 20px;
+        }
+
+        .common-book-cover::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 20px; 
+            background: linear-gradient(to right, #3e2723, #4e342e); 
+            border-right: 2px solid #2d1c18;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .cover-icon {
+            font-size: 3rem;
+            color: var(--accent-green);
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .cover-title-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(245, 232, 215, 0.5);
+            border-bottom: 1px solid rgba(245, 232, 215, 0.5);
+            padding: 0.5rem 0;
+        }
+
+        .cover-author-text {
+            font-size: 1rem;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .book-info {
+            padding: 1.5rem;
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .book-author {
+            color: var(--accent-green);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .book-year {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .read-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .read-btn:hover {
+            background: var(--success-green);
+            transform: translateY(-1px);
+        }
+
+        /* Videos Styles */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .video-card {
+            background: var(--secondary-dark);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover .play-overlay {
+            background: var(--accent-red);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-channel {
+            color: var(--accent-green);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .watch-btn {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .watch-btn:hover {
+            background: linear-gradient(135deg, #cc0000, #990000);
+            transform: translateY(-1px);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-radius: 50%;
+            border-top-color: var(--accent-green);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: var(--danger-red);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 1rem 0;
+            display: none;
+        }
+
+        .no-content {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 3rem;
+            display: none;
+        }
+
+        .no-content i {
+            font-size: 4rem;
+            color: var(--accent-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 2% auto;
+            width: 90%;
+            max-width: 1000px;
+            background: var(--secondary-dark);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: var(--primary-dark);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--danger-red);
+        }
+
+        .modal-body {
+            height: 70vh;
+            overflow: hidden;
+        }
+
+        .modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .guides-section {
+            background: var(--secondary-dark);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            margin-top: 3rem;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .header-content {
+                padding: 1rem;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-btn {
+                width: 100%;
+            }
+            
+            .books-grid, .videos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+            
+            .modal-body {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Cultivio</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="/#chat"><i class="fas fa-comments"></i> Chat</a></li>
+                    <li><a href="/resources"><i class="fas fa-book-open"></i> Resources</a></li>
+                    <li><a href="/weather"><i class="fas fa-cloud-sun-rain"></i> Weather</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h2><i class="fas fa-graduation-cap"></i> Learning Resources</h2>
+            <p>Discover educational books, video tutorials, and comprehensive guides to enhance your farming knowledge and improve your agricultural practices.</p>
+        </section>
+
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fab fa-youtube"></i>
+                Video Tutorials
+            </h2>
+            
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <input 
+                            type="text" 
+                            class="search-input" 
+                            id="videoSearchInput"
+                            placeholder="Search for farming videos (e.g., irrigation techniques...)"
+                            value="farming techniques"
+                        >
+                    </div>
+                    <button class="search-btn" id="videoSearchBtn">
+                        <i class="fab fa-youtube"></i> Search Videos
+                    </button>
+                </div>
+            </div>
+
+            <div class="loading" id="videoLoading">
+                <div class="loading-spinner"></div>
+                <p style="margin-top: 1rem; color: var(--text-muted);">Searching for videos...</p>
+            </div>
+
+            <div class="error-message" id="videoError">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="videoErrorText">Failed to load videos. Please try again.</span>
+            </div>
+
+            <div class="videos-grid" id="videosGrid">
+                </div>
+
+            <div class="no-content" id="noVideos">
+                <i class="fab fa-youtube"></i>
+                <h3>No videos found</h3>
+                <p>Try searching with different keywords</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2 class="section-title">
+                <i class="fas fa-book"></i>
+                Educational Books
+            </h2>
+            
+            <div class="info-note">
+                <i class="fas fa-info-circle"></i>
+                Note: You may need a free Open Library account to read or borrow these books.
+            </div>
+
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <input 
+                            type="text" 
+                            class="search-input" 
+                            id="bookSearchInput"
+                            placeholder="Search for farming books (e.g., soil management...)"
+                            value="crop farming"
+                        >
+                    </div>
+                    <button class="search-btn" id="bookSearchBtn">
+                        <i class="fas fa-search"></i> Search Books
+                    </button>
+                </div>
+            </div>
+
+            <div class="loading" id="bookLoading">
+                <div class="loading-spinner"></div>
+                <p style="margin-top: 1rem; color: var(--text-muted);">Searching for books...</p>
+            </div>
+
+            <div class="error-message" id="bookError">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="bookErrorText">Failed to load books. Please try again.</span>
+            </div>
+
+            <div class="books-grid" id="booksGrid">
+                </div>
+
+            <div class="no-content" id="noBooks">
+                <i class="fas fa-book-open"></i>
+                <h3>No books found</h3>
+                <p>Try searching with different keywords</p>
+            </div>
+        </section>
+
+        <section class="guides-section">
+            <h2 class="section-title">
+                <i class="fas fa-lightbulb"></i>
+                Quick Farming Tips
+            </h2>
+            
+            <div style="padding: 1rem; color: var(--text-muted); line-height: 1.8; font-size: 1rem;">
+                <p><strong style="color: var(--accent-green);">💡 Tip 1:</strong> Test your soil pH regularly - most crops thrive in slightly acidic to neutral soil (pH 6.0-7.0).</p>
+                <br>
+                <p><strong style="color: var(--accent-green);">💡 Tip 2:</strong> Water early in the morning to reduce evaporation and prevent fungal diseases.</p>
+                <br>
+                <p><strong style="color: var(--accent-green);">💡 Tip 3:</strong> Rotate your crops each season to prevent soil depletion and reduce pest buildup.</p>
+                <br>
+                <p><strong style="color: var(--accent-green);">💡 Tip 4:</strong> Use companion planting - grow basil with tomatoes, or plant marigolds to deter pests.</p>
+                <br>
+                <p><strong style="color: var(--accent-green);">💡 Tip 5:</strong> Mulch around plants to retain moisture, suppress weeds, and regulate soil temperature.</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="contentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Content Viewer</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="modalFrame" src="" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Cultivio. Empowering farmers with AI-driven agricultural insights.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Books functionality
+        const bookSearchInput = document.getElementById('bookSearchInput');
+        const bookSearchBtn = document.getElementById('bookSearchBtn');
+        const bookLoading = document.getElementById('bookLoading');
+        const bookError = document.getElementById('bookError');
+        const booksGrid = document.getElementById('booksGrid');
+        const noBooks = document.getElementById('noBooks');
+
+        // Videos functionality
+        const videoSearchInput = document.getElementById('videoSearchInput');
+        const videoSearchBtn = document.getElementById('videoSearchBtn');
+        const videoLoading = document.getElementById('videoLoading');
+        const videoError = document.getElementById('videoError');
+        const videosGrid = document.getElementById('videosGrid');
+        const noVideos = document.getElementById('noVideos');
+
+        // Modal functionality
+        const modal = document.getElementById('contentModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalFrame = document.getElementById('modalFrame');
+        const closeModal = document.getElementById('closeModal');
+
+        // Search for books
+        async function searchBooks() {
+            const query = bookSearchInput.value.trim() || 'crop farming';
+            
+            bookLoading.style.display = 'block';
+            bookError.style.display = 'none';
+            noBooks.style.display = 'none';
+            booksGrid.innerHTML = '';
+            bookSearchBtn.disabled = true;
+
+            try {
+                const formData = new FormData();
+                formData.append('query', query);
+                
+                const response = await fetch('/get_books', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch books');
+                }
+
+                const books = await response.json();
+                displayBooks(books);
+
+            } catch (error) {
+                console.error('Error fetching books:', error);
+                bookError.style.display = 'block';
+                document.getElementById('bookErrorText').textContent = 'Failed to load books. Please check your connection and try again.';
+            } finally {
+                bookLoading.style.display = 'none';
+                bookSearchBtn.disabled = false;
+            }
+        }
+
+        // Search for videos
+        async function searchVideos() {
+            const query = videoSearchInput.value.trim() || 'farming techniques';
+            
+            videoLoading.style.display = 'block';
+            videoError.style.display = 'none';
+            noVideos.style.display = 'none';
+            videosGrid.innerHTML = '';
+            videoSearchBtn.disabled = true;
+
+            try {
+                const formData = new FormData();
+                formData.append('query', query);
+                
+                const response = await fetch('/get_videos', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch videos');
+                }
+
+                const videos = await response.json();
+                displayVideos(videos);
+
+            } catch (error) {
+                console.error('Error fetching videos:', error);
+                videoError.style.display = 'block';
+                document.getElementById('videoErrorText').textContent = 'Failed to load videos. Please check your connection and try again.';
+            } finally {
+                videoLoading.style.display = 'none';
+                videoSearchBtn.disabled = false;
+            }
+        }
+
+        // Display books in grid
+        function displayBooks(books) {
+            if (!books || books.length === 0) {
+                noBooks.style.display = 'block';
+                return;
+            }
+
+            booksGrid.innerHTML = '';
+            
+            books.forEach(book => {
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                
+                // Use the common book cover for all books
+                bookCard.innerHTML = `
+                    <div class="common-book-cover">
+                        <i class="fas fa-seedling cover-icon"></i>
+                        <div class="cover-title-text">Farming Wisdom</div>
+                        <div class="cover-author-text">A Cultivio Guide</div>
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title || 'Untitled Book'}</div>
+                        <div class="book-author">
+                            <i class="fas fa-user"></i> ${book.author || 'Unknown Author'}
+                        </div>
+                        <div class="book-year">
+                            <i class="fas fa-calendar"></i> ${book.first_publish_year ? `Published: ${book.first_publish_year}` : 'Publication date unknown'}
+                        </div>
+                        <div class="book-actions">
+                            <button class="read-btn" onclick="openModal('${book.title.replace(/'/g, "\\'")}', '${book.read_url}')">
+                                <i class="fas fa-book-reader"></i> Read Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                booksGrid.appendChild(bookCard);
+            });
+        }
+
+        // Display videos in grid
+        function displayVideos(videos) {
+            if (!videos || videos.length === 0) {
+                noVideos.style.display = 'block';
+                return;
+            }
+
+            videosGrid.innerHTML = '';
+            
+            videos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                
+                videoCard.innerHTML = `
+                    <div class="video-thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.title}">
+                        <div class="play-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">${video.title}</div>
+                        <div class="video-channel">
+                            <i class="fab fa-youtube"></i> ${video.channel}
+                        </div>
+                        <button class="watch-btn" onclick="openModal('${video.title.replace(/'/g, "\\'")}', '${video.video_url}')">
+                            <i class="fas fa-play"></i> Watch Now
+                        </button>
+                    </div>
+                `;
+                
+                videosGrid.appendChild(videoCard);
+            });
+        }
+
+        // Modal functions
+        function openModal(title, url) {
+            modalTitle.textContent = title;
+            modalFrame.src = url;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModalFunction() {
+            modal.style.display = 'none';
+            modalFrame.src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Event listeners
+        bookSearchBtn.addEventListener('click', searchBooks);
+        videoSearchBtn.addEventListener('click', searchVideos);
+        
+        bookSearchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBooks();
+            }
+        });
+
+        videoSearchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchVideos();
+            }
+        });
+
+        closeModal.addEventListener('click', closeModalFunction);
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                closeModalFunction();
+            }
+        });
+
+        // Close modal with escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModalFunction();
+            }
+        });
+
+        // Load initial content on page load
+        window.addEventListener('load', () => {
+            searchBooks();
+            searchVideos();
+        });
+    </script>
+</body>
+</html>
